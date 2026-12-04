@@ -3,40 +3,67 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-	<title>Hollow Watch | P2 Greybox</title>
+	<title>Hollow Watch</title>
 	<link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-BMVZWIZx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DnSQ_kik.css">
+  <script type="module" crossorigin src="./assets/index-Bf5KfqcH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CollpCoW.css">
 </head>
 <body>
-	<main id="stage" aria-label="Hollow Watch development greybox" data-phase="idle">
+	<main id="stage" aria-label="Hollow Watch" data-phase="idle">
 		<div id="view" aria-hidden="true"></div>
-		<div id="glyphs" aria-hidden="true"></div>
 		<div id="veil" aria-hidden="true"></div>
-		<header id="logo"><h1>Hollow Watch</h1><span id="disclosure">DEV ONLY / PLAY MONEY</span></header>
+		<div id="glyphs" role="group" aria-label="Reel symbols"></div>
+		<header id="logo"><h1>Hollow <span>Watch</span></h1><span id="disclosure">DEVELOPMENT PREVIEW</span></header>
 		<div id="feature">
-			<strong id="status" role="status">Starting renderer</strong><small id="backend"></small>
+			<strong id="status" role="status">Opening the watch</strong>
 			<div id="boss-hud" hidden>
 				<div id="boss-hp" role="meter" aria-label="Boss health"><i></i><i></i><span></span></div>
 				<div id="boss-notes"><span id="boss-rounds"></span><span id="boss-bank"></span></div>
 			</div>
+			<section id="night-hud" class="mode-hud" aria-labelledby="night-title" hidden>
+				<h2 id="night-title">Night Watch</h2>
+				<div id="night-count" class="mode-readout"></div>
+				<dl class="night-instruments">
+					<div><dt>Elders</dt><dd id="night-elders"></dd></div>
+					<div><dt>Locked wilds</dt><dd id="night-wilds"></dd></div>
+					<div><dt>Madness</dt><dd id="night-madness"></dd></div>
+				</dl>
+			</section>
 		</div>
-		<div id="banner" hidden aria-hidden="true"><strong></strong><span></span></div>
+		<aside id="night-log" class="mode-hud" aria-label="Watch ledger" hidden>
+			<h2>Watch ledger</h2>
+			<div id="night-board" role="list" aria-label="Bullet holes and sticky wilds by cell" hidden></div>
+			<p id="night-detail" class="mode-detail" hidden></p>
+		</aside>
+		<section id="descent-hud" class="mode-hud" aria-labelledby="descent-title" hidden>
+			<h2 id="descent-title">The Descent</h2>
+			<div id="descent-count" class="mode-readout"></div>
+			<div id="descent-rail" aria-hidden="true"></div>
+			<dl class="descent-instruments">
+				<div><dt>Pot</dt><dd id="descent-pot"></dd></div>
+				<div><dt>Spare bullets</dt><dd id="descent-bullets"></dd></div>
+			</dl>
+			<p id="descent-reveal" aria-hidden="true" hidden></p>
+			<p id="descent-detail" class="mode-detail" hidden></p>
+		</section>
+		<button id="banner" type="button" disabled hidden>
+			<strong id="banner-rank"></strong><span id="banner-amount"></span><span id="banner-action"></span>
+		</button>
 		<div id="credit" hidden aria-hidden="true"></div>
-		<div id="hero-tag" aria-hidden="true">INVESTIGATOR</div>
 		<footer id="hud">
 			<div class="readouts">
 				<span>Balance <b id="balance">...</b></span>
 				<span>Bet <b id="bet">...</b></span>
-				<span>Round win <b id="win">0.00x</b></span>
+				<span class="round-win">Round win <b id="win">0.00x</b></span>
 			</div>
 			<div class="controls">
-				<select id="case" aria-label="Recorded case" disabled></select>
-				<button id="replay" type="button" disabled>Replay</button>
+				<label class="case-control"><span>Case file</span><select id="case" aria-label="Recorded case" disabled></select></label>
 				<button id="spin" type="button" disabled>Spin</button>
+				<button id="replay" type="button" disabled>Replay</button>
+				<button id="sound" type="button" aria-label="Sound effects" aria-pressed="false" disabled>Sound</button>
 			</div>
 		</footer>
 		<details id="transcript"><summary>Round grid</summary><pre id="grid">No reels landed yet.</pre></details>
-	</main>
+	</main>
 </body>
 </html>
